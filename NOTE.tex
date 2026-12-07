@@ -1,0 +1,247 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+
+\hypersetup{
+  pdftitle={Arbitrarily large gaps between the list packing number and the list chromatic number},
+  pdfauthor={Linh V. H. Le}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title[Large gaps between list packing and choosability]{Arbitrarily large gaps between the list packing number\\and the list chromatic number}
+\author{Linh V. H. Le}
+\address{Independent Researcher, USA}
+\email{vhlinhle@gmail.com}
+\thanks{ORCID: \href{https://orcid.org/0009-0009-4743-5806}{\texttt{0009-0009-4743-5806}}.}
+\subjclass[2020]{Primary 05C15; Secondary 05C70, 05C72}
+\keywords{list packing, list coloring, choosability, fractional list packing, complete multipartite graphs}
+
+\begin{document}
+
+\begin{abstract}
+For a finite simple graph $G$, let $\chi_\ell(G)$, $\chi_\ell^\bullet(G)$, and $\chi_\ell^\star(G)$ be its list chromatic number, fractional list packing number, and list packing number, respectively. We solve Problem~24 of Cambie, Cames van Batenburg, Davies, and Kang (\emph{Combin.\ Probab.\ Comput.}\ \textbf{33} (2024), 807--828) by constructing finite graphs $G$ with arbitrarily large values of $\chi_\ell^\star(G) - \chi_\ell(G)$. Specifically, we show that the complete $(m+d)$-partite graphs $G_{m,d}$, with $m$ parts of size $2$ and $d$ parts of size $3$, satisfy $\chi_\ell(G_{m,d}) = m + d$ for $d \ge 1$ and $m \ge \max(1, 10d - 16)$ via Hall's Marriage Theorem, while $\chi_\ell^\star(G_{m,d}) \ge \chi_\ell^\bullet(G_{m,d}) \ge m + \lceil 4d/3 \rceil$ for all $m, d \ge 1$ via a three-block palette double count. In particular, $G_{24,4}$ and $G_{25,4}$, with $60$ and $62$ vertices, respectively, satisfy $\chi_\ell(G_{24,4}) = 28$ with $\chi_\ell^\star(G_{24,4}) \ge 30$, and $\chi_\ell(G_{25,4}) = 29$ with $\chi_\ell^\star(G_{25,4}) \ge 31$. More generally, $m = 10d - 16$ implies that $\chi_\ell^\bullet(G) - \chi_\ell(G)$ can grow linearly in $\chi_\ell(G)$, with $\liminf_{d\to\infty} \chi_\ell^\bullet(G_{10d-16,d})/\chi_\ell(G_{10d-16,d}) \ge 34/33$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Throughout, all graphs are assumed to be finite, simple, and undirected. For a nonnegative integer $n \ge 0$, let $[n] := \{1, 2, \dots, n\}$ (with $[0] := \varnothing$). Let $G = (V, E)$ be a graph and $k \in \mathbb{Z}^+$. A \emph{$k$-list-assignment} of $G$ is a function $L \colon V \to \binom{\mathbb{N}}{k}$. A \emph{proper $L$-coloring} of $G$ is a map $c \colon V \to \mathbb{N}$ such that $c(v) \in L(v)$ for all $v \in V$ and $c(u) \ne c(v)$ for all $uv \in E$. The \emph{list chromatic number} (or \emph{choice number}) $\chi_\ell(G)$ of $G$ is the least positive integer $k$ such that $G$ has a proper $L$-coloring for every $k$-list-assignment $L$.
+
+Cambie, Cames van Batenburg, Davies, and Kang~\cite{CCDK21,CCDK24} initiated a systematic investigation of disjoint list coloring of graphs, defining an \emph{$L$-packing} for a $k$-list-assignment $L$ to be a set of $k$ mutually disjoint proper $L$-colorings $c_1, \dots, c_k$ (that is, $c_\alpha(v) \ne c_\beta(v)$ for all $\alpha \ne \beta$ and $v \in V$; equivalently, $\{c_1(v), \dots, c_k(v)\} = L(v)$ for all $v \in V$). A graph $G$ is \emph{$k$-list-packable} if it has an $L$-packing for all $k$-list-assignments $L$. The \emph{list packing number} $\chi_\ell^\star(G)$ is the smallest positive integer $k$ such that $G$ is $k$-list-packable. More generally, a \emph{fractional $L$-packing} of a $k$-list-assignment $L$ is a probability measure $\mu$ on proper $L$-colorings of $G$ that satisfies $\Pr_{c \sim \mu}[c(v) = x] = 1/k$ for all $v \in V$ and $x \in L(v)$. The \emph{fractional list packing number} $\chi_\ell^\bullet(G)$ is the smallest positive integer $k$ such that every $k$-list-assignment $L$ of $G$ has a fractional $L$-packing~\cite[Section~1.1]{CCDK24}. Since the uniform distribution over an $L$-packing is a fractional $L$-packing, every graph $G$ on $n \ge 1$ vertices satisfies
+\[
+  1 \le \chi_\ell(G) \le \chi_\ell^\bullet(G) \le \chi_\ell^\star(G) \le n
+\]
+(see~\cite[Theorem~2]{CCDK21} and~\cite[Section~1.1]{CCDK24}). A central open question in the area, the List Packing Conjecture~\cite[Conjecture~1]{CCDK21}, asks whether there exists an absolute constant $C > 0$ such that $\chi_\ell^\star(G) \le C \chi_\ell(G)$ for every graph $G$.
+
+As shown in~\cite[Proposition~24]{CCDK21}, the correspondence packing number $\chi_c^\star(G)$ can be asymptotically twice the correspondence chromatic number when $G$ is a complete bipartite graph. On the other hand, it is quite subtle to separate the list packing number $\chi_\ell^\star(G)$ from the list chromatic number $\chi_\ell(G)$ by more than $1$. Many known examples of graphs $G$ for which $\chi_\ell^\star(G) > \chi_\ell(G)$ (such as even cycles $C_{2k}$ ($k \ge 2$) with $\chi_\ell(C_{2k}) = 2$ and $\chi_\ell^\star(C_{2k}) = 3$~\cite[Theorem~2]{CCDK24}, complete bipartite graphs $K_{3,t}$ with $9 \le t \le 26$ satisfying $\chi_\ell(K_{3,t}) = 3$ and $\chi_\ell^\star(K_{3,t}) = 4$~\cite{CH23}, and Rook's graphs $K_n \mathbin{\square} K_n$ with $n \ge 2$ satisfying $\chi_\ell(K_n \mathbin{\square} K_n) = n$ and $\chi_\ell^\star(K_n \mathbin{\square} K_n) \ge \chi_\ell^\bullet(K_n \mathbin{\square} K_n) > n$~\cite[Proposition~25]{CCDK24}; equality $\chi_\ell^\star(K_n \mathbin{\square} K_n) = n + 1$ for $n \ge 3$ was conjectured in~\cite[Conjecture~26]{CCDK24}) rely on constructing a $\chi_\ell(G)$-list-assignment $L$ and a pair $(v, x)$ with $x \in L(v)$ that does not extend to any proper $L$-coloring. At $k = \chi_\ell(G) + 1$, this sort of local obstruction is no longer possible: for any pair $(v, x)$, one can set $c(v) = x$ and then delete the color $x$ from the lists of all other vertices. Then at each vertex of $G - v$, at least $\chi_\ell(G) \ge \chi_\ell(G - v)$ colors remain, so every pair $(v, x)$ extends to a proper $L$-coloring. Cambie, Cames van Batenburg, Davies, and Kang~\cite[Section~6, Problem~24]{CCDK24} (see also~\cite[Section~2, Problem~2.1]{Cambie24}) observed that the question of whether there exists a graph $G$ with $\chi_\ell^\star(G) > \chi_\ell(G) + 1$ remained open.
+
+This note settles Problem~24 in the positive: complete multipartite graphs with parts of sizes $2$ and $3$ have an arbitrarily large (in fact, linear) gap between $\chi_\ell^\bullet(G)$ and $\chi_\ell(G)$. For nonnegative integers $m, d \ge 0$, let $G_{m,d}$ be the complete $(m+d)$-partite graph on $2m + 3d$ vertices with parts $P_1, \dots, P_m$ of size $2$ and $T_1, \dots, T_d$ of size $3$, where two vertices are adjacent if and only if they are in different parts (with $G_{0,0}$ the empty graph). Let $K_{2*n} := G_{n,0}$.
+
+\begin{theorem}\label{thm:main}
+Let $m, d \ge 1$ be integers.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $m \ge \max(1, 10d - 16)$, then $\chi_\ell(G_{m,d}) = m + d$.
+\item For all $m, d \ge 1$, $\chi_\ell^\star(G_{m,d}) \ge \chi_\ell^\bullet(G_{m,d}) \ge m + \lceil 4d/3 \rceil$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:witness}
+The $60$-vertex graph $G_{24,4}$ satisfies $\chi_\ell(G_{24,4}) = 28$ and $\chi_\ell^\star(G_{24,4}) \ge \chi_\ell^\bullet(G_{24,4}) \ge 30$, and the $62$-vertex graph $G_{25,4}$ satisfies $\chi_\ell(G_{25,4}) = 29$ and $\chi_\ell^\star(G_{25,4}) \ge \chi_\ell^\bullet(G_{25,4}) \ge 31$. More generally, setting $m = 10d - 16$ for $d \ge 2$ gives $\chi_\ell^\bullet(G_{10d-16,d}) - \chi_\ell(G_{10d-16,d}) \ge \lceil d/3 \rceil$ and
+\[
+  \liminf_{d \to \infty} \frac{\chi_\ell^\bullet(G_{10d-16, d})}{\chi_\ell(G_{10d-16, d})} \;\ge\; \frac{34}{33}.
+\]
+\end{corollary}
+
+For a concrete picture of the packing obstruction, consider the graph $G_{25,4}$ at $r = 30$. Divide $N = 45$ colors into three groups of $15$ colors, $X_1$, $X_2$, and $X_3$. Give the two vertices in each $P_i$ the lists $X_1 \cup X_3$ and $X_2 \cup X_3$, and give the three vertices in each $T_j$ the lists $X_1 \cup X_3$, $X_2 \cup X_3$, and $X_1 \cup X_2$. Suppose $30$ disjoint proper colorings exist. There are $45 \cdot 30 = 1350$ color--coloring pairs in $[45] \times [30]$, and different parts of $G_{25,4}$ must use disjoint sets of color--coloring pairs. However, the vertices in each $2$-part $P_i$ contain all $45$ colors in the union of their lists, and thus must cover at least $45$ pairs. The lists of the vertices in each $3$-part $T_j$ have empty triple intersection, and thus must use at least $2$ colors in each of the $30$ colorings ($60$ pairs). Therefore, the $29$ parts use at least $25 \cdot 45 + 4 \cdot 60 = 1365 > 1350$ pairs, a contradiction. For a single $(m+d)$-list-assignment, by contrast, greedily coloring monochromatic $3$-parts and $2$-parts leaves a subgraph $G_{m',d'}$ whose remaining $2$-parts have disjoint lists (hence list unions of size at least $2(m'+d')$) and whose remaining $3$-parts have empty triple intersection and retain total list size at least $m + 2m' + 3d'$; depending on whether $m' \le d' - 2$ or $m' \ge d' - 1$, either the largest-list vertex in each $3$-part can be colored greedily after coloring $K_{2*(m'+d')}$, or contracting at most one heavily intersecting pair per $3$-part satisfies Hall's Marriage condition on all remaining nodes.
+
+We prove Theorem~\ref{thm:main}(i) in Section~\ref{sec:choosable} and Theorem~\ref{thm:main}(ii) together with Corollary~\ref{cor:witness} in Section~\ref{sec:packing}.
+
+\section{Choosability of \texorpdfstring{$G_{m,d}$}{G\_\{m,d\}}}\label{sec:choosable}
+
+For a list assignment $L$ on a vertex set $U$ and a subset $S \subseteq U$, write $L(S) := \bigcup_{u \in S} L(u)$. By Hall's Marriage Theorem~\cite{Hall35}, if $U$ is finite and $|L(S)| \ge |S|$ for every $S \subseteq U$, then there exists an injective map $f \colon U \to \mathbb{N}$ such that $f(u) \in L(u)$ for every $u \in U$. We first record the classical $n$-choosability of $K_{2*n}$ due to Erd\H{o}s, Rubin, and Taylor~\cite{ERT80} in the form with list sizes at least $n$ needed twice in the proof of Theorem~\ref{thm:main}(i).
+
+\begin{lemma}[Erd\H{o}s--Rubin--Taylor~\cite{ERT80}]\label{lem:ert}
+For every integer $n \ge 0$, if $H = K_{2*n}$ has $2$-parts $P_1, \dots, P_n$ and $L \colon V(H) \to 2^{\mathbb{N}}$ assigns to each $w \in V(H)$ a finite list of size $|L(w)| \ge n$, then $H$ admits a proper $L$-coloring.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $n$. The base case $n = 0$ is vacuous, so suppose that $n \ge 1$. If $P_i = \{u_i, v_i\}$ is a part with $L(u_i) \cap L(v_i) \ne \varnothing$, then one can choose any color $c \in L(u_i) \cap L(v_i)$ and color both $u_i$ and $v_i$ with $c$. Setting $L'(w) := L(w) \setminus \{c\}$ on $H - P_i \cong K_{2*(n-1)}$ yields $|L'(w)| \ge n - 1$ for all $w \in V(H - P_i)$, and so the inductive hypothesis guarantees that there exists a proper $L'$-coloring of $H - P_i$ that does not use color $c$. This $L'$-coloring can be combined with the assignment $u_i, v_i \mapsto c$ to obtain a proper $L$-coloring of $H$.
+
+On the other hand, suppose that $L(u_i) \cap L(v_i) = \varnothing$ for all $i \in [n]$. In this case, $|L(P_i)| = |L(u_i)| + |L(v_i)| \ge 2n$ for every $i \in [n]$. Let $S \subseteq V(H)$ be a nonempty set. If $|S| \le n$, then $S$ contains some vertex $w$ and so $|L(S)| \ge |L(w)| \ge n \ge |S|$. If $|S| > n$, then the pigeonhole principle implies that $S$ contains a whole part $P_i$ for some $i \in [n]$, so $|L(S)| \ge |L(P_i)| \ge 2n \ge |S|$. In either case, Hall's Marriage Theorem implies that $H$ has an injective proper $L$-coloring.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(i)}]
+Choosing one vertex from each of the $m + d$ parts of $G_{m,d}$ produces a clique of size $m + d$, so $\chi_\ell(G_{m,d}) \ge \chi(G_{m,d}) \ge m + d$. To show that $\chi_\ell(G_{m,d}) \le m + d$, we are given a function $L \colon V(G_{m,d}) \to 2^{\mathbb{N}}$ assigning each vertex $v$ a finite list of size $|L(v)| \ge m + d$, and we will construct a proper $L$-coloring of $G_{m,d}$ in three phases.
+
+\medskip
+\noindent\emph{Phase 1: Eliminating common colors in $3$-parts.}
+As long as there is an uncolored $3$-part $T_j = \{x, y, z\}$ with $L_{\mathrm{cur}}(x) \cap L_{\mathrm{cur}}(y) \cap L_{\mathrm{cur}}(z) \ne \varnothing$, choose any color $c$ in this intersection and color all of $x, y, z$ with $c$. Then remove $T_j$ from the graph and delete color $c$ from the current list of each remaining vertex. Suppose this process lasts $d - d'$ steps ($0 \le d' \le d$), so that $d'$ uncolored $3$-parts are left along with all $m$ uncolored $2$-parts, and each remaining vertex $v$ has its list reduced to $L_1(v)$. By construction, we have $|L_1(v)| \ge (m + d) - (d - d') = m + d'$ for every remaining vertex $v$. Furthermore, since each color selected in this phase was removed immediately from the current list of each of the remaining vertices, each of the $d - d'$ eliminated $3$-parts received a distinct color that is not in $L_1$. Any proper $L_1$-coloring of the remaining subgraph can be combined with this partial coloring to obtain a proper $L$-coloring of $G_{m,d}$. If $d' = 0$, then the remaining subgraph is $K_{2*m}$ with $|L_1(v)| \ge m$ for all $v$, and we are done by Lemma~\ref{lem:ert}. Assume henceforth that $1 \le d' \le d$. Since Phase~1 has terminated, each $3$-part $T_j = \{x, y, z\}$ left by Phase~1 satisfies
+\begin{equation}\label{eq:triple-empty}
+  L_1(x) \cap L_1(y) \cap L_1(z) = \varnothing.
+\end{equation}
+
+\medskip
+\noindent\emph{Phase 2: Eliminating common colors in $2$-parts.}
+Now, beginning with the subgraph and lists $L_1$ left by Phase~1, as long as there is an uncolored $2$-part $P_i = \{u, v\}$ with $L_{\mathrm{cur}}(u) \cap L_{\mathrm{cur}}(v) \ne \varnothing$, choose any color $c \in L_{\mathrm{cur}}(u) \cap L_{\mathrm{cur}}(v)$ and color both $u$ and $v$ with $c$. Then remove $P_i$ from the graph and delete color $c$ from the current list of each remaining vertex. Suppose this process takes $s$ steps ($0 \le s \le m$) and eliminates a set $S_{\mathrm{del}}$ of $s$ distinct colors, so that $m' := m - s$ uncolored $2$-parts and $d'$ uncolored $3$-parts are left. Let $G' \cong G_{m',d'}$ denote the remaining induced subgraph, relabeled so that its $2$-parts are $P_1, \dots, P_{m'}$ and its $3$-parts are $T_1, \dots, T_{d'}$, with lists reduced to $L'(v) := L_1(v) \setminus S_{\mathrm{del}}$. Any proper $L'$-coloring of $G'$ can be combined with this partial coloring to obtain a proper $L$-coloring of $G_{m,d}$. For every $v \in V(G')$, we have
+\begin{equation}\label{eq:list-lb}
+  |L'(v)| \ge (m + d') - s = m' + d'.
+\end{equation}
+By termination of Phase~2, every remaining $2$-part $P_i = \{u_i, v_i\}$ ($i \in [m']$) has $L'(u_i) \cap L'(v_i) = \varnothing$, and therefore
+\begin{equation}\label{eq:pair-union}
+  |L'(u_i) \cup L'(v_i)| = |L'(u_i)| + |L'(v_i)| \ge 2(m' + d').
+\end{equation}
+Furthermore, for every remaining $3$-part $T_j = \{x_j, y_j, z_j\}$ ($j \in [d']$), \eqref{eq:triple-empty} implies both $L'(x_j) \cap L'(y_j) \cap L'(z_j) = \varnothing$ and that each color $c \in S_{\mathrm{del}}$ belongs to at most two of the three sets $L_1(x_j), L_1(y_j), L_1(z_j)$. Consequently,
+\[
+  |L_1(x_j) \cap S_{\mathrm{del}}| + |L_1(y_j) \cap S_{\mathrm{del}}| + |L_1(z_j) \cap S_{\mathrm{del}}| \le 2|S_{\mathrm{del}}| = 2s,
+\]
+which yields
+\begin{equation}\label{eq:triple-sum}
+  |L'(x_j)| + |L'(y_j)| + |L'(z_j)| \ge 3(m + d') - 2s = s + 3m' + 3d' = m + 2m' + 3d'.
+\end{equation}
+
+\medskip
+\noindent\emph{Phase 3: Coloring $G'$.} We distinguish two cases depending on $m'$ and $d'$.
+
+\smallskip
+\noindent\emph{Case 1: $m' \le d' - 2$.}
+Because $m' \ge 0$, this case requires $d \ge d' \ge 2$, and hence
+\[
+  m \ge 10d - 16 \ge 10d' - 16 = 4(d' - 2) + 6d' - 8 \ge 4m' + 6d' - 8.
+\]
+Relabel each $3$-part $T_j = \{x_j, y_j, z_j\}$ so that $|L'(z_j)| = \max\{|L'(x_j)|, |L'(y_j)|, |L'(z_j)|\}$. By~\eqref{eq:triple-sum},
+\[
+  3|L'(z_j)| \ge m + 2m' + 3d' \ge 6m' + 9d' - 8 = 3(2m' + 3d' - 2) - 2.
+\]
+Since $|L'(z_j)|$ is an integer, $|L'(z_j)| \ge 2m' + 3d' - 2$. Removing $z_1, \dots, z_{d'}$ from $G'$ leaves $G' - \{z_1, \dots, z_{d'}\} \cong K_{2*(m'+d')}$, which admits a proper $L'$-coloring by~\eqref{eq:list-lb} and Lemma~\ref{lem:ert}. We then color $z_1, \dots, z_{d'}$ greedily in order: every neighbor of $z_j$ in $G'$ lies in $V(G') \setminus T_j$, which has $(2m' + 3d') - 3$ vertices in total, whereas $|L'(z_j)| \ge 2m' + 3d' - 2$, so at least one color in $L'(z_j)$ is unused on all neighbors of $z_j$.
+
+\smallskip
+\noindent\emph{Case 2: $m' \ge d' - 1$.}
+For every $j \in [d']$: if there exist $a \ne b$ in $T_j$ with $|L'(a) \cap L'(b)| \ge d'$, pick one such pair $\{a, b\}$, combine $a$ and $b$ into a single node $w_j$ with list $L^*(w_j) := L'(a) \cap L'(b)$, leave the remaining vertex $z_j \in T_j \setminus \{a, b\}$ unmerged with $L^*(z_j) := L'(z_j)$, and call $T_j$ \emph{merged}. Otherwise, leave all three vertices of $T_j$ unmerged with $L^*(v) := L'(v)$ for every $v \in T_j$, and call $T_j$ \emph{unmerged}. Do not merge any vertex of $P_1, \dots, P_{m'}$, so $L^*(v) := L'(v)$ for all $2m'$ of them. Let $V^*$ be the resulting collection of nodes. For any one-to-one function $f \colon V^* \to \mathbb{N}$ satisfying $f(v) \in L^*(v)$ for all $v \in V^*$, a proper $L'$-coloring of $G'$ results: whenever $\{a, b\}$ is a merged pair and $f(w_j) \in L'(a) \cap L'(b)$, color $a$ and $b$ with $f(w_j)$, and color each unmerged vertex $v$ with $f(v)$. This is proper because vertices in distinct parts of $G'$ correspond to distinct nodes in $V^*$.
+
+Hence, by Hall's Marriage Theorem, we must show $|L^*(S)| \ge |S|$ for all nonempty $S \subseteq V^*$. Note $1 \le d' \le d$ and $m \ge \max(1, 10d - 16)$ imply $m + 3 \ge 3d'$. Indeed, if $d' = 1$, then $m + 3 \ge 4 > 3$. If $d' \ge 2$, then $m + 3 \ge 10d' - 13 \ge 3d'$ because $7d' \ge 14$. Now consider the following six exhaustive subcases.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{$S$ contains all three vertices $\{x_j, y_j, z_j\}$ of some unmerged $3$-part $T_j$.}
+Suppose $T_j$ is unmerged. Then $|L'(x_j) \cap L'(y_j)|$, $|L'(x_j) \cap L'(z_j)|$, and $|L'(y_j) \cap L'(z_j)|$ are all at most $d' - 1$, and $L'(x_j) \cap L'(y_j) \cap L'(z_j) = \varnothing$. By inclusion--exclusion and~\eqref{eq:triple-sum},
+\begin{align*}
+  |L^*(S)| &\ge |L'(x_j) \cup L'(y_j) \cup L'(z_j)| \ge (m + 2m' + 3d') - 3(d' - 1) \\
+           &= m + 2m' + 3 \ge 2m' + 3d' \ge |V^*| \ge |S|.
+\end{align*}
+\item \emph{Subcase~1 fails, and $S$ contains both vertices $\{u_i, v_i\}$ of some $2$-part $P_i$.}
+Because Subcase~1 fails and every merged $3$-part contributes only two nodes to $V^*$, $S$ meets each of the $m' + d'$ parts in at most two nodes, giving $|S| \le 2m' + 2d' \le |L'(u_i) \cup L'(v_i)| \le |L^*(S)|$ by~\eqref{eq:pair-union}.
+\item \emph{Subcases~1--2 fail, and $S$ contains two distinct vertices $a, b$ of some unmerged $3$-part $T_j$.}
+Now $S$ meets each $2$-part in at most one node and each $3$-part in at most two nodes, so $|S| \le m' + 2d'$. Since $T_j$ is unmerged, $|L'(a) \cap L'(b)| \le d' - 1$; by~\eqref{eq:list-lb} and $m' \ge d' - 1$,
+\begin{align*}
+  |L^*(S)| &\ge |L'(a) \cup L'(b)| = |L'(a)| + |L'(b)| - |L'(a) \cap L'(b)| \\
+           &\ge 2(m' + d') - (d' - 1) = 2m' + d' + 1 \ge m' + 2d' \ge |S|.
+\end{align*}
+\item \emph{Subcases~1--3 fail, and $S$ contains both nodes $\{w_j, z_j\}$ of some merged $3$-part $T_j$.}
+Again $|S| \le m' + 2d'$. Here $|L^*(w_j)| = |L'(a) \cap L'(b)| \ge d'$ and $L^*(w_j) \cap L^*(z_j) = L'(a) \cap L'(b) \cap L'(z_j) = \varnothing$, so~\eqref{eq:list-lb} yields
+\[
+  |L^*(S)| \ge |L^*(w_j) \cup L^*(z_j)| = |L^*(w_j)| + |L'(z_j)| \ge d' + (m' + d') = m' + 2d' \ge |S|.
+\]
+\item \emph{Subcases~1--4 fail, and $S$ contains at least one unmerged vertex $v$.}
+Now $S$ meets each of the $m' + d'$ parts in at most one node, so $|S| \le m' + d' \le |L'(v)| = |L^*(v)| \le |L^*(S)|$ by~\eqref{eq:list-lb}.
+\item \emph{Subcases~1--5 fail.}
+Then $S$ consists exclusively of merged nodes $w_j$ (at most one per $3$-part), whence $|S| \le d'$. Picking $w_j \in S$ gives $|L^*(S)| \ge |L^*(w_j)| \ge d' \ge |S|$.
+\end{enumerate}
+Thus $|L^*(S)| \ge |S|$ for every $S \subseteq V^*$, completing the proof of Theorem~\ref{thm:main}(i).
+\end{proof}
+
+\section{Fractional and integral list packing lower bound}\label{sec:packing}
+
+Before proving Theorem~\ref{thm:main}(ii), we show that fractional $k$-list-packability and integral $k$-list-packability are both upward closed in $k$. Once this is established, exhibiting an $r$-list-assignment that admits no fractional $L$-packing immediately gives $\chi_\ell^\bullet(G), \chi_\ell^\star(G) \ge r + 1$.
+
+\begin{lemma}\label{lem:mono}
+Let $G = (V, E)$ be a finite graph and let $k \ge 1$. If every $k$-list-assignment $L$ of $G$ admits a fractional $L$-packing (respectively, an $L$-packing), then every $(k+1)$-list-assignment $L'$ of $G$ admits a fractional $L'$-packing (respectively, an $L'$-packing).
+\end{lemma}
+
+\begin{proof}
+Consider first the fractional case. Let $L(v)$ be chosen independently and uniformly at random from $\binom{L'(v)}{k}$ for each $v \in V$. Then let $c \sim \mu_L$ be a sample from a fractional $L$-packing of $L$. For any sample $c$, note that $c$ is a proper $L'$-coloring. For each $v \in V$ and $x \in L'(v)$,
+\[
+  \Pr[c(v) = x] = \Pr[x \in L(v)] \cdot \frac{1}{k} = \frac{k}{k + 1} \cdot \frac{1}{k} = \frac{1}{k + 1}.
+\]
+Now consider the integral case. Here $k$-list-packability ($k \ge 1$) implies $k$-choosability and therefore $(k+1)$-choosability. Let $c_0$ be a proper $L'$-coloring and let $(c_1, \dots, c_k)$ be an $L$-packing of $L(v) := L'(v) \setminus \{c_0(v)\}$. Then $(c_0, c_1, \dots, c_k)$ is an $L'$-packing.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  blk/.style={draw,rounded corners=5pt,minimum width=3.2cm,minimum height=0.92cm,fill=black!4,font=\small},
+  note/.style={font=\footnotesize}]
+  \node[blk] (X1) at (0,0) {$X_1$ ($|X_1|=\lceil r/2\rceil$)};
+  \node[blk] (X2) at (3.95,0) {$X_2$ ($|X_2|=\lceil r/2\rceil$)};
+  \node[blk] (X3) at (7.9,0) {$X_3$ ($|X_3|=\lfloor r/2\rfloor$)};
+  \node[note] at (3.95,-0.85) {$2$-parts $P_i$: lists $L_1 = X_1 \cup X_3$,\; $L_2 = X_2 \cup X_3$ \quad ($L_1 \cup L_2 = [N]$, $N = \lfloor(3r+1)/2\rfloor$)};
+  \node[note] at (3.95,-1.28) {$3$-parts $T_j$: lists $L_1$, $L_2$, and $L_3 \subseteq X_1 \cup X_2$ \quad ($|L_1|=|L_2|=|L_3|=r$, $L_1 \cap L_2 \cap L_3 = \varnothing$)};
+\end{tikzpicture}
+\caption{Three-block palette partition of $[N]$ and $r$-list-assignment on $G_{m,d}$ in Theorem~\ref{thm:main}(ii).}\label{fig:blocks}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(ii)} and Corollary~\ref{cor:witness}]
+Put $r := m + \lceil 4d/3 \rceil - 1$. Since $m, d \ge 1$, we have $r \ge 2$ and $r - m = \lceil 4d/3 \rceil - 1 \le (4d - 1)/3$, which rearranges to $4d - 3(r - m) \ge 1$. Set $t := \lceil r/2 \rceil$ and $N := 2t + \lfloor r/2 \rfloor = \lfloor (3r + 1)/2 \rfloor$, and partition $[N]$ into three pairwise disjoint intervals
+\[
+  X_1 := \{1, \dots, t\}, \qquad X_2 := \{t + 1, \dots, 2t\}, \qquad X_3 := \{2t + 1, \dots, N\}
+\]
+of sizes $|X_1| = |X_2| = t$ and $|X_3| = \lfloor r/2 \rfloor = r - t$ (Figure~\ref{fig:blocks}). Define three subsets of $[N]$ by
+\[
+  L_1 := X_1 \cup X_3, \qquad L_2 := X_2 \cup X_3, \qquad
+  L_3 := \begin{cases} X_1 \cup X_2 & \text{if $r$ is even,} \\ (X_1 \cup X_2) \setminus \{1\} & \text{if $r$ is odd.} \end{cases}
+\]
+Writing $\mathbf{1}_{2\nmid r} \in \{0, 1\}$ for the indicator that $r$ is odd, we have $|L_1| = |L_2| = t + (r - t) = r$, $|L_3| = 2t - \mathbf{1}_{2\nmid r} = r$, $L_1 \cup L_2 = X_1 \cup X_2 \cup X_3 = [N]$, and $L_1 \cap L_2 \cap L_3 = X_3 \cap L_3 = \varnothing$ since $L_3 \subseteq X_1 \cup X_2$ is disjoint from $X_3$. Define the $r$-list-assignment $L$ on $G_{m,d}$ by assigning $L_1, L_2$ to the two vertices of each $2$-part $P_i$ ($i \in [m]$) and $L_1, L_2, L_3$ to the three vertices of each $3$-part $T_j$ ($j \in [d]$).
+
+Suppose for contradiction that $L$ admits a fractional $L$-packing $\mu$, and let $c \sim \mu$.
+\begin{itemize}[leftmargin=*]
+\item For each $2$-part $P_i = \{u_i, v_i\}$ and every color $x \in [N] = L_1 \cup L_2$, either $x \in L(u_i)$ or $x \in L(v_i)$, so $\Pr[x \in c(P_i)] \ge \max\{\Pr[c(u_i) = x], \Pr[c(v_i) = x]\} \ge 1/r$. Summing over $x \in [N]$ yields $\mathbb{E}|c(P_i)| = \sum_{x \in [N]} \Pr[x \in c(P_i)] \ge N/r$.
+\item For each $3$-part $T_j = \{x_j, y_j, z_j\}$, because $c(x_j) \in L_1$, $c(y_j) \in L_2$, $c(z_j) \in L_3$, and $L_1 \cap L_2 \cap L_3 = \varnothing$, the three vertices of $T_j$ cannot all receive the same color, so $|c(T_j)| \ge 2$ in every proper $L$-coloring $c$ (and hence $\mathbb{E}|c(T_j)| \ge 2$).
+\item Since $G_{m,d}$ is complete multipartite and $c$ is proper, the color sets $c(P_1), \dots, c(P_m)$ and $c(T_1), \dots, c(T_d)$ are pairwise disjoint subsets of $[N]$ in every draw, forcing $\sum_{i=1}^m |c(P_i)| + \sum_{j=1}^d |c(T_j)| \le N$.
+\end{itemize}
+Taking expectations gives $m(N/r) + 2d \le N$, i.e., $mN + 2dr \le Nr$. On the other hand, $2N = 3r + \mathbf{1}_{2\nmid r}$, so applying $4d - 3(r - m) \ge 1$ and $m \ge 1$ gives
+\begin{align*}
+  2(mN + 2dr - Nr) &= 4dr - (r - m)(3r + \mathbf{1}_{2\nmid r}) \\
+                   &= \bigl(4d - 3(r - m)\bigr)r - (r - m)\mathbf{1}_{2\nmid r} \ge r - (r - m) = m \ge 1,
+\end{align*}
+contradicting $mN + 2dr \le Nr$. Thus $L$ admits no fractional $L$-packing, and Lemma~\ref{lem:mono} yields $\chi_\ell^\star(G_{m,d}) \ge \chi_\ell^\bullet(G_{m,d}) \ge r + 1 = m + \lceil 4d/3 \rceil$.
+
+For Corollary~\ref{cor:witness}, setting $d = 4$ gives $10d - 16 = 24$, so Theorem~\ref{thm:main} applies to both $G_{24,4}$ ($60$ vertices, $\chi_\ell(G_{24,4}) = 28$, $\chi_\ell^\star(G_{24,4}) \ge \chi_\ell^\bullet(G_{24,4}) \ge 30$) and $G_{25,4}$ ($62$ vertices, $\chi_\ell(G_{25,4}) = 29$, $\chi_\ell^\star(G_{25,4}) \ge \chi_\ell^\bullet(G_{25,4}) \ge 31$). Finally, for $d \ge 2$ and $m = 10d - 16 \ge 4$, Theorem~\ref{thm:main} gives $\chi_\ell(G_{m,d}) = 11d - 16$ and $\chi_\ell^\bullet(G_{m,d}) \ge 10d - 16 + \lceil 4d/3 \rceil \ge \frac{34}{3}d - 16$, so $\chi_\ell^\bullet(G_{m,d}) / \chi_\ell(G_{m,d}) \ge (\frac{34}{3}d - 16)/(11d - 16) \to 34/33$ as $d \to \infty$.
+\end{proof}
+
+\section*{Verification and Acknowledgments}
+AI tools alongside formal and computational checks were used in working out and verifying the results in this note. The choosability upper bound of Theorem~\ref{thm:main}(i), the integral list packing lower bound $\chi_\ell^\star(G_{m,d}) \ge m + \lceil 4d/3 \rceil$ of Theorem~\ref{thm:main}(ii), and the resulting separation $\chi_\ell^\star(G_{m,d}) > \chi_\ell(G_{m,d}) + 1$ for $d \ge 4$ (including the witnesses $G_{24,4}$ and $G_{25,4}$) are machine-checked in Lean~4; the formalization and verification scripts are archived at \url{https://doi.org/10.5281/zenodo.24918304} and \url{https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24}.
+
+\begin{thebibliography}{9}
+
+\bibitem{Cambie24}
+S.~Cambie, \emph{Various open problems related to list packing}, in \emph{Open problems of the 32nd Workshop on Cycles and Colourings} (A.~Onderko, ed.), preprint (2024), \href{https://arxiv.org/abs/2411.10046}{arXiv:2411.10046}.
+
+\bibitem{CCDK21}
+S.~Cambie, W.~Cames van Batenburg, E.~Davies, and R.~J.~Kang, \emph{Packing list-colourings}, Random Structures Algorithms \textbf{64} (2024), no.~1, 62--93.
+
+\bibitem{CCDK24}
+S.~Cambie, W.~Cames van Batenburg, E.~Davies, and R.~J.~Kang, \emph{List packing number of bounded degree graphs}, Combin.\ Probab.\ Comput.\ \textbf{33} (2024), no.~6, 807--828.
+
+\bibitem{CH23}
+S.~Cambie and R.~H\"am\"al\"ainen, \emph{Packing colourings in complete bipartite graphs and the inverse problem for correspondence packing}, J.\ Graph Theory \textbf{109} (2025), no.~1, 52--61.
+
+\bibitem{ERT80}
+P.~Erd\H{o}s, A.~L.~Rubin, and H.~Taylor, \emph{Choosability in graphs}, in \emph{Proc.\ West Coast Conf.\ on Combinatorics, Graph Theory and Computing} (Arcata, CA, 1979), Congr.\ Numer.\ \textbf{26} (1980), 125--157.
+
+\bibitem{Hall35}
+P.~Hall, \emph{On representatives of subsets}, J.\ London Math.\ Soc.\ \textbf{10} (1935), 26--30.
+
+\end{thebibliography}
+
+\end{document}
