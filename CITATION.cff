@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "Arbitrarily large gaps between the list packing number and the list chromatic number"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -23,6 +24,16 @@ keywords:
 references:
   - type: article
     title: "List packing number of bounded degree graphs"
+    authors:
+      - given-names: "Stijn"
+        family-names: "Cambie"
+      - given-names: "Wouter Cames van"
+        family-names: "Batenburg"
+      - given-names: "Ewan"
+        family-names: "Davies"
+      - given-names: "Ross J."
+        family-names: "Kang"
+    year: 2023
     identifiers:
       - type: other
         value: "arXiv:2303.01246"
