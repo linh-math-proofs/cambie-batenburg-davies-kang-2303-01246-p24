@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Arbitrarily large gaps between the list packing number and the list chromatic number"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Lean 4 / Mathlib formalization resolving Problem 24 of Cambie, Cames van Batenburg, Davies, and Kang (arXiv:2303.01246): complete multipartite graphs G_m,d with m >= max(1, 10d - 16) satisfy chi_l(G_m,d) = m + d while chi_l*(G_m,d) >= m + ceil(4d/3), yielding arbitrarily large gaps between list packing number and list chromatic number."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.24918304"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24918304"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "List packing number of bounded degree graphs"
+    identifiers:
+      - type: other
+        value: "arXiv:2303.01246"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2303.01246"
