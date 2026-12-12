@@ -1,10 +1,10 @@
-# Review guide: Arbitrarily large gaps between the list packing number and the list chromatic number
+# Review guide: Linear Separation Between the List Packing Number and the List Chromatic Number
 
-This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
+This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
 - **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24918304](https://doi.org/10.5281/zenodo.24918304)
 - **Source problem:** [arXiv:2303.01246](https://arxiv.org/abs/2303.01246)
-- **Pinned toolchain:** `leanprover/lean4:v4.35.0`
+- **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
 ## 1. The trusted specification
 
@@ -127,9 +127,29 @@ end CambieBatenburgDaviesKang230301246
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Statement divergences from source paper:** None; formalizes the exact statement from the source paper.
+| Lean | Paper |
+|---|---|
+| `CambieBatenburgDaviesKang230301246.IsProperListColoring` | Proper L-coloring c : V -> N with c(v) in L(v) and c(u) != c(v) on edges |
+| `CambieBatenburgDaviesKang230301246.IsChoosable` | k-choosability: every k-list-assignment admits a proper L-coloring |
+| `CambieBatenburgDaviesKang230301246.IsListPacking` | L-packing of size k: k pairwise-disjoint proper L-colorings |
+| `CambieBatenburgDaviesKang230301246.IsListPackable` | k-list-packability: every k-list-assignment admits an L-packing of size k |
+| `CambieBatenburgDaviesKang230301246.listChromaticNumber` | List chromatic number χ_ℓ(G) = inf { k >= 1 | IsChoosable G k } |
+| `CambieBatenburgDaviesKang230301246.listPackingNumber` | List packing number χ_ℓ^⋆(G) = inf { k >= 1 | IsListPackable G k } |
+| `CambieBatenburgDaviesKang230301246.ExistsListPackingGapTwo` | Problem 24 of Cambie et al. (2024): existence of finite non-empty G with χ_ℓ^⋆(G) > χ_ℓ(G) + 1 |
+| `CambieBatenburgDaviesKang230301246.gmdFinGraph` | Complete (m+d)-partite graph G_{m,d} = K_{2*m, 3*d} on Fin (2m + 3d) |
+| `CambieBatenburgDaviesKang230301246.isChoosable_gmd` | Chromatic-choosability upper bound IsChoosable G_{m,d} (m + d) for m >= max(1, 10d - 16) (sharpened to m >= max(0, 3d - 4) in Theorem 1(i)) |
+| `CambieBatenburgDaviesKang230301246.not_isListPackable_gmd` | Integral list packing lower bound: G_{m,d} is not (m + ⌈4d/3⌉ - 1)-list-packable for all m, d >= 1 (Theorem 1(ii)) |
+| `CambieBatenburgDaviesKang230301246.gmdFinGraph_gap_ge_two` | General separation χ_ℓ(G_{m,d}) + 1 < χ_ℓ^⋆(G_{m,d}) for all d >= 4 and m >= 10d - 16 |
+| `CambieBatenburgDaviesKang230301246.answer` | Boolean witness true (affirmative answer to Problem 24) |
+| `CambieBatenburgDaviesKang230301246.main_target` | Affirmative resolution of Problem 24 (ExistsListPackingGapTwo), instantiated at G_{25,4} |
+
+- **Formalized scope:** Proves ExistsListPackingGapTwo (with answer := true): there exists n >= 1 and a simple graph G on Fin n such that listChromaticNumber G + 1 < listPackingNumber G. More generally, formalizes gmdFinGraph_isChoosable (m >= 1, 10d <= m + 16), gmdFinGraph_not_isListPackable (m >= 1, d >= 1, r = m + ⌈4d/3⌉ - 1), and gmdFinGraph_gap_ge_two (d >= 4, 10d <= m + 16), instantiated at the 62-vertex witness G_{25,4} (n = 62, χ_ℓ <= 29, χ_ℓ^⋆ >= 31). Independently checked using only standard Lean axioms (propext, Quot.sound, Classical.choice).
+- **Mechanization boundary:** The affirmative resolution of Problem 24 (ExistsListPackingGapTwo, answer := true), monotonicity and finite upper bound (2n-list-packability via Hall's Marriage Theorem), the integral list packing lower bound for all m, d >= 1, and the choosability upper bound for m >= max(1, 10d - 16) (yielding the 62-vertex witness G_{25,4} and general gap >= 2 for d >= 4, m >= 10d - 16) are formally verified in Lean using only standard axioms (Defs.lean, MultipartitePacking.lean, MultipartiteChoosability.lean, Solution.lean). The sharpened h-index color-budget proof improving the choosability threshold to m >= max(0, 3d - 4) (giving the 28-vertex witness G_{8,4} and asymptotic ratio 13/12), the parity-free cyclic complement formulation, the fractional list packing lower bound χ_ℓ^•(G_{m,d}) >= m + ⌈4d/3⌉, and the general choice number lower bound χ_ℓ(G_{m,d}) >= ⌈(2m + 4d - 1)/3⌉ are proved analytically in prose in the Research Note.
+- **Statement divergences from source paper:** Three transparent differences between the archived Lean formalization and the Research Note: (1) The Lean formalization proves chromatic-choosability IsChoosable (gmdFinGraph m d) (m + d) for m >= max(1, 10d - 16) via a three-phase reduction (instantiated at the 62-vertex witness G_{25,4}, asymptotic ratio 34/33), whereas the Research Note sharpens the threshold via the h-index color-budget lemma (Lemma 4) to m >= max(0, 3d - 4), yielding the 28-vertex witness G_{8,4} and asymptotic ratio 13/12. (2) Lean formalizes the integral list packing lower bound ¬ IsListPackable (gmdFinGraph m d) (m + ⌈4d/3⌉ - 1) using an explicit three-block palette partition split by parity of r, whereas the Research Note unifies both parities with cyclic complement triples (Lemma 3) and extends the slot double-count to fractional list packing χ_ℓ^•(G_{m,d}) >= m + ⌈4d/3⌉. (3) The Research Note additionally proves the general choosability lower bound χ_ℓ(G_{m,d}) >= max(m + d, ⌈(2m + 4d - 1)/3⌉), whereas Lean only needs the upper bound IsChoosable (gmdFinGraph m d) (m + d) together with ¬ IsListPackable to establish listChromaticNumber G + 1 < listPackingNumber G.
 
 ## 3. Proof architecture and module map
+
+Defs.lean defines list-colorings, k-choosability, L-packings, k-list-packability, listChromaticNumber, listPackingNumber, and ExistsListPackingGapTwo. MultipartitePacking.lean constructs the complete multipartite graph gmdGraph m d, proves upward closure (isListPackable_mono) and 2n-list-packability via Hall's Marriage Theorem (isListPackable_two_mul), derives gap_of_choosable_and_not_packable, and proves the slot-counting obstruction not_isListPackable_gmd for all m, d >= 1 at r = m + ⌈4d/3⌉ - 1. MultipartiteChoosability.lean proves Erdős-Rubin-Taylor choosability choosable_k2n for K_{2*n} and executes the three-phase reduction (choosableFrom_gmd, phase2_and_3, phase3_case1, phase3_case2) via Mathlib's finite Hall Marriage Theorem to prove isChoosable_gmd for m >= max(1, 10d - 16). Solution.lean transports both bounds to Fin (2m + 3d) via gmdEquivFin, proves gmdFinGraph_gap_ge_two, and instantiates m = 25, d = 4 to close existsListPackingGapTwo_true and main_target.
 
 Total Lean source: **5 modules** (**1,856 lines**).
 
@@ -147,12 +167,13 @@ Total Lean source: **5 modules** (**1,856 lines**).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
 - **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (requires `pip install numpy python-sat scipy`) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
+- **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)
 
 ## 5. Trust base and axioms
 
 **Trusted:**
 - The Lean `v4.35.0` kernel.
-- Mathlib and its dependencies pinned in `lake-manifest.json`.
+- Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` and its dependencies pinned in `lake-manifest.json`.
 - [`Challenge.lean`](Challenge.lean) and the Mathlib definitions it references.
 
 **Not trusted:** All proof modules (`Solution.lean` and helper modules) are compiled from source and checked by Lean's kernel.

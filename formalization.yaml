@@ -2,12 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "Arbitrarily large gaps between the list packing number and the list chromatic number"
-  description: >-
-    Lean 4 / Mathlib formalization resolving Problem 24 of Cambie, Cames van Batenburg, Davies,
-    and Kang (arXiv:2303.01246): complete multipartite graphs G_{m,d} with m >= max(1, 10d - 16)
-    satisfy chi_l(G_{m,d}) = m + d while chi_l*(G_{m,d}) >= m + ceil(4d/3), yielding arbitrarily
-    large gaps between list packing number and list chromatic number.
+  name: "Linear Separation Between the List Packing Number and the List Chromatic Number"
+  description: "We resolve Problem 24 of Cambie, Cames van Batenburg, Davies, and Kang (Combin. Probab. Comput. 33(6), 2024, 807-828) in the affirmative, establishing an unbounded linear gap already between the fractional list packing number χ_ℓ^•(G) and the list chromatic number χ_ℓ(G). For integers m >= 0 and d >= 1, let G_m,d be the complete (m+d)-partite graph with m parts of size 2 and d parts of size 3. Using cyclic complement lists, we prove χ_ℓ(G_m,d) >= max(m + d, ⌈(2m + 4d - 1)/3⌉) and, for m >= 1, χ_ℓ^⋆(G_m,d) >= χ_ℓ^•(G_m,d) >= m + ⌈4d/3⌉. Conversely, an inductive color-budget lemma tracking the h-index of pairwise overlaps across 3-parts yields χ_ℓ(G_m,d) = m + d whenever m >= max(0, 3d - 4). Thus the 28-vertex graph G_8,4 satisfies χ_ℓ(G_8,4) = 12 and χ_ℓ^⋆(G_8,4) >= χ_ℓ^•(G_8,4) >= 14, and along m = 3d - 4 we obtain lim inf_d -> ∞ χ_ℓ^•(G_3d-4,d) / χ_ℓ(G_3d-4,d) >= 13/12, refuting the asymptotically (1 + ε)χ_ℓ(G) strengthening of the List Packing Conjecture."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -19,14 +15,14 @@ classification:
   msc2020: ["05C15", "05C70", "05C72"]
 
 sources:
-  - title: "Arbitrarily large gaps between the list packing number and the list chromatic number"
+  - title: "Linear Separation Between the List Packing Number and the List Chromatic Number"
     authors:
       - "Linh V. H. Le"
     id: "url:https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24"
     type: "original-proof"
-    location: "https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/main/NOTE.pdf"
+    location: "https://github.com/linh-math-proofs/cambie-batenburg-davies-kang-2303-01246-p24/blob/main/RESEARCH_NOTE.pdf"
     relationship: "other"
-    note: "Accompanying mathematical note NOTE.pdf at repository root (Zenodo DOI: https://doi.org/10.5281/zenodo.24918304)."
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
     license: "Apache-2.0"
   - title: "List packing number of bounded degree graphs"
     authors:
@@ -38,5 +34,52 @@ sources:
     type: "paper"
     location: "https://arxiv.org/abs/2303.01246"
     relationship: "background"
-    note: "Poses Problem 24 (Section 6)."
+    note: "Combinatorics, Probability and Computing 33(6) (2024), 807-828 (arXiv:2303.01246), Section 6, Problem 24 (re-posed as Problem 2.1 by S. Cambie in Open problems of the 32nd Workshop on Cycles and Colourings, arXiv:2411.10046) asks for examples of graphs G with χ_ℓ^⋆(G) > χ_ℓ(G) + 1. Answered in the affirmative with a linear gap already for χ_ℓ^•(G)."
     license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Proves ExistsListPackingGapTwo (with answer := true): there exists n >= 1 and a simple graph G on Fin n such that listChromaticNumber G + 1 < listPackingNumber G. More generally, formalizes gmdFinGraph_isChoosable (m >= 1, 10d <= m + 16), gmdFinGraph_not_isListPackable (m >= 1, d >= 1, r = m + ⌈4d/3⌉ - 1), and gmdFinGraph_gap_ge_two (d >= 4, 10d <= m + 16), instantiated at the 62-vertex witness G_{25,4} (n = 62, χ_ℓ <= 29, χ_ℓ^⋆ >= 31). Independently checked using only standard Lean axioms (propext, Quot.sound, Classical.choice)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The language model Gemini 4 Neon did the heavy lifting on the proof, simplification, and prose. The archived Lean proof of ExistsListPackingGapTwo (via G_{25,4}) was independently checked via math-check using only standard axioms, and a standalone Python verification script (verify_alt.py) independently cross-checks SAT non-packability on small instances, slot-counting inequalities, and adversarial choosability trials."
+
+fidelity:
+  divergences: "Three transparent differences between the archived Lean formalization and the Research Note: (1) The Lean formalization proves chromatic-choosability IsChoosable (gmdFinGraph m d) (m + d) for m >= max(1, 10d - 16) via a three-phase reduction (instantiated at the 62-vertex witness G_{25,4}, asymptotic ratio 34/33), whereas the Research Note sharpens the threshold via the h-index color-budget lemma (Lemma 4) to m >= max(0, 3d - 4), yielding the 28-vertex witness G_{8,4} and asymptotic ratio 13/12. (2) Lean formalizes the integral list packing lower bound ¬ IsListPackable (gmdFinGraph m d) (m + ⌈4d/3⌉ - 1) using an explicit three-block palette partition split by parity of r, whereas the Research Note unifies both parities with cyclic complement triples (Lemma 3) and extends the slot double-count to fractional list packing χ_ℓ^•(G_{m,d}) >= m + ⌈4d/3⌉. (3) The Research Note additionally proves the general choosability lower bound χ_ℓ(G_{m,d}) >= max(m + d, ⌈(2m + 4d - 1)/3⌉), whereas Lean only needs the upper bound IsChoosable (gmdFinGraph m d) (m + d) together with ¬ IsListPackable to establish listChromaticNumber G + 1 < listPackingNumber G."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "CambieBatenburgDaviesKang230301246"
+  statements:
+    - source: "Linear Separation Between the List Packing Number and the List Chromatic Number"
+      lean: "CambieBatenburgDaviesKang230301246.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
