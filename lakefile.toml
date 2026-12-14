@@ -1,6 +1,6 @@
-name = "attempt_ws"
+name = "proof_ws"
 version = "0.1.0"
-defaultTargets = ["Defs", "Solution"]
+defaultTargets = ["Defs", "MultipartiteChoosability", "MultipartitePacking", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -17,12 +17,12 @@ name = "Defs"
 roots = ["Defs"]
 
 [[lean_lib]]
-name = "MultipartitePacking"
-roots = ["MultipartitePacking"]
-
-[[lean_lib]]
 name = "MultipartiteChoosability"
 roots = ["MultipartiteChoosability"]
+
+[[lean_lib]]
+name = "MultipartitePacking"
+roots = ["MultipartitePacking"]
 
 [[lean_lib]]
 name = "Solution"
